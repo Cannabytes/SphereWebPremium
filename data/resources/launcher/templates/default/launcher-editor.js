@@ -675,7 +675,8 @@
         }
         
         normalized.lastLauncherVersion = String(clone.lastLauncherVersion ?? '');
-        normalized.launcherLink = String(clone.launcherLink ?? '');
+        // launcherLink: строка или массив (основная + зеркала); в редакторе — по одной ссылке на строку
+        normalized.launcherLink = [].concat(clone.launcherLink ?? []).map((link) => String(link ?? '')).join('\n');
         normalized.autologin = {
             pattern: String(clone?.autologin?.pattern ?? '')
         };
@@ -789,7 +790,8 @@
             return out;
         });
         result.lastLauncherVersion = String(cfg.lastLauncherVersion ?? '').trim();
-        result.launcherLink = String(cfg.launcherLink ?? '').trim();
+        const launcherLinks = [...new Set([].concat(cfg.launcherLink ?? []).join('\n').split('\n').map((link) => link.trim()).filter(Boolean))];
+        result.launcherLink = launcherLinks.length > 1 ? launcherLinks : (launcherLinks[0] ?? '');
         result.autologin = {
             pattern: String(cfg.autologin?.pattern ?? '').trim()
         };
@@ -1043,8 +1045,9 @@
                     <input type="text" data-field="lastLauncherVersion" placeholder="Например, 1.0.1" value="${escapeHtml(cfg.lastLauncherVersion)}">
                 </label>
                 <label class="field-block">
-                    <span class="field-label">Ссылка на обновление (launcherLink)</span>
-                    <input type="url" data-field="launcherLink" placeholder="https://example.com/launcher.exe" value="${escapeHtml(cfg.launcherLink)}">
+                    <span class="field-label">Ссылки на обновление (launcherLink)</span>
+                    <textarea data-field="launcherLink" rows="3" spellcheck="false" placeholder="https://example.com/launcher.exe&#10;https://mirror.example.com/launcher.exe">${escapeHtml(cfg.launcherLink)}</textarea>
+                    <span class="field-hint">По одной ссылке на строку: первая — основная, остальные — зеркала. Лаунчер одновременно проверяет все ссылки и качает с первой ответившей; при ошибке переключается на следующую.</span>
                 </label>
                 <label class="field-block">
                     <span class="field-label">Шаблон автологина (autologin.pattern)</span>
