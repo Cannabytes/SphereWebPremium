@@ -1,0 +1,1 @@
+import{A as e,m as t}from"./index-CmeVavBQ.js";import{t as n}from"./forum.api-_DtHSWKk.js";var r=3e5,i=(i=!0)=>e({queryKey:t.forum.config,queryFn:n.getConfig,staleTime:r,refetchOnWindowFocus:!1,enabled:i});export{i as t};
