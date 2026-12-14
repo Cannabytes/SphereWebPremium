@@ -61,7 +61,7 @@ function create_payment(ctx)
   end
 
   local payload = {
-    mid = tonumber(merchant.mid),
+    mid = tonumber(trim(merchant.mid)),
     amount = ctx.order.amount,
     currency = value(merchant.currency, ctx.order.currency),
     order_id = ctx.order.public_id,
@@ -69,7 +69,7 @@ function create_payment(ctx)
     client_id = tostring(ctx.user.id or ""),
     salt = sha256_hex(ctx.order.public_id .. ":" .. tostring(now_unix())),
   }
-  payload.sign = hmac_sha256_hex(json_encode(payload), value(merchant.token, ""))
+  payload.sign = hmac_sha256_hex(json_encode(payload), trim(merchant.token))
 
   local response = http_request({
     method = "POST",
@@ -106,7 +106,7 @@ function webhook(ctx)
 
   local matched = nil
   for _, merchant in ipairs(rows(ctx.settings.merchants)) do
-    local expected = hmac_sha256_hex(signed_body, value(merchant.token, ""))
+    local expected = hmac_sha256_hex(signed_body, trim(merchant.token))
     if constant_time_equal(expected, input_sign) then
       matched = merchant
       break
@@ -144,6 +144,10 @@ function value(v, fallback)
     return tostring(fallback or "")
   end
   return s
+end
+
+function trim(v)
+  return (tostring(v or ""):gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
 function json_fail(message, status)
