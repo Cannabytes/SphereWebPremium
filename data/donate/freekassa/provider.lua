@@ -14,6 +14,7 @@ function meta()
       { key = "secret_key_1", label = "Секретное слово 1", type = "password", required = true, secret = true },
       { key = "secret_key_2", label = "Секретное слово 2", type = "password", required = true, secret = true },
       { key = "currency", label = "Валюта", type = "select", default = "RUB", options = currency_options() },
+      { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
       { key = "min_amount", label = "Мин. сумма", type = "number", default = 0 },
       { key = "max_amount", label = "Макс. сумма", type = "number", default = 0 },
       { key = "payment_system_id", label = "ID способа оплаты", type = "number", default = 0, hint = "Необязательно. Значение параметра i из списка способов FreeKassa; 0 оставляет выбор плательщику." },
@@ -38,7 +39,7 @@ function public(ctx)
       {
         key = "default",
         label = "FreeKassa",
-        description = "Банковские карты, СБП и другие способы · " .. currency,
+        description = value(ctx.settings.caption, ""),
         currency = currency,
         icon = "CreditCard",
         minAmount = tonumber(ctx.settings.min_amount or 0),

@@ -17,6 +17,7 @@ function meta()
         required = true,
         columns = {
           { key = "label", label = "Название", type = "text", default = "PayPal" },
+          { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
           { key = "client_id", label = "Client ID", type = "text", required = true },
           { key = "client_secret", label = "Client Secret", type = "password", required = true, secret = true },
           { key = "min_amount", label = "Мин. сумма", type = "number", default = 0 },
@@ -38,7 +39,7 @@ function public(ctx)
     options[#options + 1] = {
       key = tostring(i),
       label = value(account.label, "PayPal " .. tostring(i)),
-      description = value(account.mode, "LIVE") .. " · " .. value(account.currency, "USD"),
+      description = value(account.caption, ""),
       currency = value(account.currency, "USD"),
       icon = "BadgeDollarSign",
       badge = value(account.mode, "LIVE"),

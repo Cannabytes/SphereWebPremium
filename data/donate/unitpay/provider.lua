@@ -11,6 +11,7 @@ function meta()
     settings = {
       { key = "publicKey", label = "Публичный ключ / Project ID", type = "text", required = true },
       { key = "secretKey", label = "Секретный ключ", type = "password", required = true, secret = true },
+      { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
       { key = "min_amount", label = "Мин. сумма", type = "number", default = 0 },
       { key = "max_amount", label = "Макс. сумма", type = "number", default = 0 },
       { key = "currency", label = "Валюта", type = "select", default = "RUB", options = currency_options() },
@@ -27,7 +28,7 @@ function public(ctx)
       {
         key = "default",
         label = "UnitPay",
-        description = "Оплата в " .. currency,
+        description = value(ctx.settings.caption, ""),
         currency = currency,
         icon = "Landmark",
         minAmount = tonumber(ctx.settings.min_amount or 0),

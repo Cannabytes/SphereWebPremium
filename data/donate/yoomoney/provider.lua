@@ -11,6 +11,7 @@ function meta()
     settings = {
       { key = "receiver", label = "Receiver / номер кошелька", type = "text", required = true },
       { key = "secret_key", label = "Секретный ключ уведомлений", type = "password", required = true, secret = true },
+      { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
       { key = "min_amount", label = "Мин. сумма", type = "number", default = 0 },
       { key = "max_amount", label = "Макс. сумма", type = "number", default = 0 },
       { key = "payment_type", label = "Тип оплаты", type = "select", default = "AC", options = {
@@ -30,7 +31,7 @@ function public(ctx)
       {
         key = "default",
         label = "YooMoney",
-        description = "RUB",
+        description = value(ctx.settings.caption, ""),
         currency = "RUB",
         icon = "WalletCards",
         minAmount = tonumber(ctx.settings.min_amount or 0),

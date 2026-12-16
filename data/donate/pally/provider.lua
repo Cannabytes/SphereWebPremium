@@ -17,6 +17,7 @@ function meta()
         hint = "Можно добавить несколько магазинов с разными валютами. Пользователь выберет нужный вариант на странице доната.",
         columns = {
           { key = "label", label = "Название", type = "text", default = "Pally" },
+          { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
           { key = "shop_id", label = "Shop ID", type = "text", required = true },
           { key = "api_key", label = "API token", type = "password", required = true, secret = true },
           { key = "min_amount", label = "Мин. сумма", type = "number", default = 0 },
@@ -49,7 +50,7 @@ function public(ctx)
     options[#options + 1] = {
       key = tostring(i),
       label = value(gateway.label, "Pally " .. tostring(i)),
-      description = "Оплата в " .. value(gateway.currency, "RUB"),
+      description = value(gateway.caption, ""),
       currency = value(gateway.currency, "RUB"),
       icon = "CreditCard",
       minAmount = tonumber(gateway.min_amount or 0),

@@ -26,6 +26,7 @@ function meta()
         hint = "Каждая строка становится отдельным способом оплаты на странице доната. Все банки должны быть доступны токену monobank, на котором зарегистрирован webhook.",
         columns = {
           { key = "label", label = "Название", type = "text", required = true, default = "Банка monobank" },
+          { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
           { key = "jar_url", label = "Ссылка на банку", type = "text", required = true, placeholder = "https://send.monobank.ua/jar/XXXXXXXXXX" },
           { key = "min_amount", label = "Мин. сумма, UAH", type = "number", default = 1 },
           { key = "max_amount", label = "Макс. сумма, UAH", type = "number", default = 0 },
@@ -45,7 +46,7 @@ function public(ctx)
       options[#options + 1] = {
         key = tostring(index),
         label = value(jar.label, "Банка monobank " .. tostring(index)),
-        description = "Оплата в UAH через monobank",
+        description = value(jar.caption, ""),
         currency = "UAH",
         icon = "Landmark",
         minAmount = tonumber(jar.min_amount or 0),

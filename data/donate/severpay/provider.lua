@@ -16,6 +16,7 @@ function meta()
         required = true,
         columns = {
           { key = "label", label = "Название", type = "text", default = "SeverPay" },
+          { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
           { key = "mid", label = "MID", type = "number", required = true },
           { key = "token", label = "Token", type = "password", required = true, secret = true },
           { key = "currency", label = "Валюта", type = "select", default = "RUB", options = {
@@ -39,7 +40,7 @@ function public(ctx)
     options[#options + 1] = {
       key = tostring(i),
       label = value(merchant.label, "SeverPay " .. tostring(i)),
-      description = "Оплата в " .. value(merchant.currency, "RUB"),
+      description = value(merchant.caption, ""),
       currency = value(merchant.currency, "RUB"),
       icon = "Receipt",
       minAmount = tonumber(merchant.min_amount or 0),

@@ -12,6 +12,7 @@ function meta()
       { key = "secret_key", label = "Secret key", type = "password", required = true, secret = true },
       { key = "publishable_key", label = "Publishable key", type = "text" },
       { key = "webhook_secret_key", label = "Webhook secret", type = "password", required = true, secret = true },
+      { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
       { key = "min_amount", label = "Мин. сумма", type = "number", default = 0.5 },
       { key = "max_amount", label = "Макс. сумма", type = "number", default = 0 },
       { key = "currency", label = "Валюта", type = "select", default = "USD", options = stripe_currencies() },
@@ -27,7 +28,7 @@ function public(ctx)
       {
         key = "default",
         label = "Stripe",
-        description = value(ctx.settings.payment_methods, "card") .. " · " .. currency,
+        description = value(ctx.settings.caption, ""),
         currency = currency,
         icon = "CreditCard",
         minAmount = tonumber(ctx.settings.min_amount or 0.5),

@@ -16,6 +16,7 @@ function meta()
         required = true,
         columns = {
           { key = "label", label = "Название", type = "text", default = "ParityPay" },
+          { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
           { key = "shop_id", label = "Shop ID", type = "text", required = true },
           { key = "secret_key_1", label = "Secret key 1", type = "password", required = true, secret = true },
           { key = "secret_key_2", label = "Secret key 2", type = "password", required = true, secret = true },
@@ -40,7 +41,7 @@ function public(ctx)
     options[#options + 1] = {
       key = tostring(i),
       label = value(gateway.label, "ParityPay " .. tostring(i)),
-      description = value(gateway.service, "auto") .. " · " .. value(gateway.currency, "RUB"),
+      description = value(gateway.caption, ""),
       currency = value(gateway.currency, "RUB"),
       icon = "QrCode",
       badge = value(gateway.service, ""),

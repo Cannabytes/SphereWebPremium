@@ -13,6 +13,7 @@ function meta()
       { key = "shop_id", label = "Shop ID", type = "text", required = true },
       { key = "api_key", label = "API key", type = "password", required = true, secret = true },
       { key = "secret_key", label = "Webhook secret key", type = "password", required = true, secret = true },
+      { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
       { key = "min_amount", label = "Мин. сумма", type = "number", default = 0 },
       { key = "max_amount", label = "Макс. сумма", type = "number", default = 0 },
       { key = "currency", label = "Валюта счета", type = "select", default = "USD", options = {
@@ -32,7 +33,7 @@ function public(ctx)
       {
         key = "default",
         label = "CryptoCloud",
-        description = "Оплата в " .. currency,
+        description = value(ctx.settings.caption, ""),
         currency = currency,
         icon = "Bitcoin",
         minAmount = tonumber(ctx.settings.min_amount or 0),

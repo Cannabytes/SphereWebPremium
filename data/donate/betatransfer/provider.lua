@@ -31,6 +31,7 @@ function meta()
         hint = "Каждая запись появится отдельным способом оплаты у пользователя.",
         columns = {
           { key = "name", label = "Название", type = "text", required = true, placeholder = "Карта UAH" },
+          { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
           { key = "paymentSystem", label = "PaymentSystem BetaTransfer", type = "text", required = true, placeholder = "P2R_RUB" },
           { key = "currency", label = "Валюта", type = "select", default = "UAH", options = currency_options() },
           { key = "min", label = "Мин. сумма", type = "number", default = 0 },
@@ -49,7 +50,7 @@ function public(ctx)
     options[#options + 1] = {
       key = key,
       label = value(method.name, key),
-      description = value(method.paymentSystem, key),
+      description = value(method.caption, ""),
       currency = value(method.currency, "UAH"),
       icon = value(method.icon, "CreditCard"),
       minAmount = tonumber(method.min or 0),

@@ -11,6 +11,7 @@ function meta()
     currencies = { "RUB" },
     settings = {
       { key = "access_token", label = "Access token", type = "password", required = true, secret = true },
+      { key = "caption", label = "Текст под названием", type = "text", placeholder = "Необязательно" },
       { key = "min_amount", label = "Мин. сумма", type = "number", default = 0 },
       { key = "max_amount", label = "Макс. сумма", type = "number", default = 0 },
       { key = "currency", label = "Валюта", type = "select", default = "RUB", options = {
@@ -28,7 +29,7 @@ function public(ctx)
       {
         key = "default",
         label = "Wata",
-        description = "Оплата в " .. currency,
+        description = value(ctx.settings.caption, ""),
         currency = currency,
         icon = "ShieldCheck",
         minAmount = tonumber(ctx.settings.min_amount or 0),
