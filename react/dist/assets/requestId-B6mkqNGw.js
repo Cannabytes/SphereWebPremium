@@ -1,0 +1,1 @@
+import{t as e}from"./randomUUID-BPDPx_Uu.js";var t=new Map,n=async(n,r)=>{let i=t.get(n)??e();t.set(n,i);try{let e=await r(i);return t.delete(n),e}catch(e){let r=e.response?.status;throw r&&r<500&&t.delete(n),e}};export{n as t};

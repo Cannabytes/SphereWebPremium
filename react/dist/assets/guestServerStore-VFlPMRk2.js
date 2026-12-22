@@ -1,1 +1,0 @@
-import{o as e,s as t}from"./localeStore-CAv8nI9O.js";var n=t()(e(e=>({selectedServerId:0,setSelectedServerId:t=>e({selectedServerId:t})}),{name:`l2cabinet-guest-server`}));export{n as t};

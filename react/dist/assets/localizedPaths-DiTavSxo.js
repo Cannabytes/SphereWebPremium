@@ -1,0 +1,1 @@
+import{x as e}from"./index-BIqyUsn-.js";var t=(t,n)=>{let r=n.trim().startsWith(`/`)?n.trim():`/${n.trim()}`;return`/${e(t)}${r}`};export{t};
