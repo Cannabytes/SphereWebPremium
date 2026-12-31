@@ -1,0 +1,1 @@
+import{O as e}from"./index-Bqs5SW4G.js";var t=t=>e(t)&&t.response?.status===404;export{t};

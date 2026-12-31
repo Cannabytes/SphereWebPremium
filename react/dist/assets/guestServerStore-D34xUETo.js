@@ -1,1 +1,0 @@
-import{D as e,E as t}from"./index-B2_y6Gu2.js";var n=e()(t(e=>({selectedServerId:0,setSelectedServerId:t=>e({selectedServerId:t})}),{name:`l2cabinet-guest-server`}));export{n as t};

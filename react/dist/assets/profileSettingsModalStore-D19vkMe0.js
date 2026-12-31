@@ -1,0 +1,1 @@
+import{D as e}from"./index-Bqs5SW4G.js";var t=e(e=>({isOpen:!1,section:`avatar`,open:t=>e({isOpen:!0,section:t}),close:()=>e({isOpen:!1})}));export{t};
