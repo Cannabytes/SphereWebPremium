@@ -1,0 +1,1 @@
+import{D as e}from"./index-B2_y6Gu2.js";var t=e(e=>({unread:0,setUnread:t=>e({unread:t})}));export{t};

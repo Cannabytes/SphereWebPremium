@@ -1,0 +1,209 @@
+{
+  "build": "L2jLucera",
+  "block": true,
+  "aliases": [
+    "Lucera3"
+  ],
+  "passwordHashAlgorithm": "whirlpool",
+  "queries": {
+    "pvp": {
+      "title": "PvP",
+      "sortOrder": 10,
+      "targetDb": "game",
+      "isPublic": true,
+      "query": [
+        "SELECT characters.obj_Id AS player_id, characters.char_name AS player_name, characters.pvpkills AS pvp, characters.pkkills AS pk, characters.sex, characters.`online`, characters.onlinetime AS time_in_game, clan_subpledges.`name` AS clan_name, clan_data.clan_level AS clan_level, character_subclasses.class_id AS class_id, character_subclasses.`level` AS LEVEL, clan_data.crest AS clan_crest, ally_data.crest AS alliance_crest FROM characters LEFT JOIN clan_data ON characters.clanid = clan_data.clan_id LEFT JOIN character_subclasses ON characters.obj_Id = character_subclasses.char_obj_id LEFT JOIN ally_data ON clan_data.ally_id = ally_data.ally_id LEFT JOIN clan_subpledges ON characters.clanid = clan_subpledges.clan_id AND clan_subpledges.type = 0 WHERE character_subclasses.active = 1 AND characters.accesslevel = 0 ORDER BY pvpkills DESC, time_in_game DESC LIMIT 10"
+      ]
+    },
+    "pk": {
+      "title": "PK",
+      "sortOrder": 20,
+      "targetDb": "game",
+      "isPublic": true,
+      "query": [
+        "SELECT characters.obj_Id AS player_id, characters.char_name AS player_name, characters.pvpkills AS pvp, characters.pkkills AS pk, characters.sex, characters.`online`, characters.onlinetime AS time_in_game, clan_subpledges.`name` AS clan_name, clan_data.clan_level AS clan_level, character_subclasses.class_id AS class_id, character_subclasses.`level` AS LEVEL, clan_data.crest AS clan_crest, ally_data.crest AS alliance_crest FROM characters LEFT JOIN clan_data ON characters.clanid = clan_data.clan_id LEFT JOIN character_subclasses ON characters.obj_Id = character_subclasses.char_obj_id LEFT JOIN ally_data ON clan_data.ally_id = ally_data.ally_id LEFT JOIN clan_subpledges ON characters.clanid = clan_subpledges.clan_id AND clan_subpledges.type = 0 WHERE character_subclasses.active = 1 AND characters.accesslevel = 0 ORDER BY pkkills DESC, time_in_game DESC LIMIT 10"
+      ]
+    },
+    "online": {
+      "title": "Online",
+      "sortOrder": 30,
+      "targetDb": "game",
+      "isPublic": true,
+      "query": [
+        "SELECT characters.obj_Id AS player_id, characters.char_name AS player_name, characters.pvpkills AS pvp, characters.pkkills AS pk, characters.sex, characters.online, characters.onlinetime AS time_in_game, clan_subpledges.`name` AS clan_name, clan_data.clan_level, character_subclasses.class_id, character_subclasses.level AS level, clan_data.crest AS clan_crest, ally_data.crest AS alliance_crest FROM characters LEFT JOIN clan_data ON characters.clanid = clan_data.clan_id LEFT JOIN ally_data ON clan_data.ally_id = ally_data.ally_id LEFT JOIN character_subclasses ON characters.obj_Id = character_subclasses.char_obj_id LEFT JOIN clan_subpledges ON characters.clanid = clan_subpledges.clan_id AND clan_subpledges.type = 0 WHERE character_subclasses.isBase = 1 AND characters.accesslevel = 0 ORDER BY characters.onlinetime DESC LIMIT 10;"
+      ]
+    },
+    "exp": {
+      "title": "EXP",
+      "sortOrder": 40,
+      "targetDb": "game",
+      "isPublic": true,
+      "query": [
+        "SELECT characters.obj_Id AS player_id, characters.char_name AS player_name, characters.pvpkills AS pvp, characters.pkkills AS pk, characters.sex, characters.`online`, characters.onlinetime AS time_in_game, clan_subpledges.`name` AS clan_name, clan_data.clan_level AS clan_level, character_subclasses.class_id AS class_id, character_subclasses.`level` AS LEVEL, clan_data.crest AS clan_crest, ally_data.crest AS alliance_crest FROM characters LEFT JOIN clan_data ON characters.clanid = clan_data.clan_id LEFT JOIN character_subclasses ON characters.obj_Id = character_subclasses.char_obj_id LEFT JOIN ally_data ON clan_data.ally_id = ally_data.ally_id LEFT JOIN clan_subpledges ON characters.clanid = clan_subpledges.clan_id AND clan_subpledges.type = 0 WHERE character_subclasses.active = 1 AND characters.accesslevel = 0 ORDER BY character_subclasses.exp DESC, time_in_game DESC LIMIT 10;"
+      ]
+    },
+    "clan": {
+      "title": "Clans",
+      "sortOrder": 50,
+      "targetDb": "game",
+      "isPublic": true,
+      "query": [
+        "SELECT clan_data.hasCastle AS castle_id, clan_data.custom_points AS reputation_score, clan_subpledges.leader_id, characters.char_name AS `player_name`, characters.pvpkills AS `pvp`, characters.pkkills AS `pk`, characters.`online`, characters.onlinetime AS `time_in_game`, characters.`sex`, clan_subpledges.`name` AS clan_name, clan_data.clan_level, clan_data.crest AS clan_crest, ally_data.crest AS alliance_crest, (SELECT COUNT(*) FROM characters WHERE clanid = clan_data.clan_id) AS clan_count_members FROM clan_data INNER JOIN clan_subpledges ON clan_data.clan_id = clan_subpledges.clan_id INNER JOIN characters ON clan_subpledges.leader_id = characters.obj_Id LEFT JOIN ally_data ON clan_data.ally_id = ally_data.ally_id WHERE clan_subpledges.type = 0 ORDER BY clan_data.custom_points DESC, clan_count_members DESC LIMIT 10;"
+      ]
+    },
+    "castle": {
+      "title": "Castle",
+      "sortOrder": 60,
+      "targetDb": "game",
+      "isPublic": true,
+      "query": [
+        "SELECT castle.id AS castle_id, castle.tax_percent AS tax, castle.treasury, castle.siege_date AS siege_date, clan_subpledges.`name` AS clan_name, clan_data.clan_level, characters.char_name AS player_name, clan_data.crest AS clan_crest, ally_data.crest AS alliance_crest FROM castle LEFT JOIN clan_data ON castle.id = clan_data.hasCastle LEFT JOIN ally_data ON clan_data.ally_id = ally_data.ally_id LEFT JOIN clan_subpledges ON clan_data.clan_id = clan_subpledges.clan_id AND clan_subpledges.type = 0 LEFT JOIN characters ON clan_subpledges.leader_id = characters.obj_Id;"
+      ]
+    },
+    "online_count": {
+      "title": "Online Count",
+      "sortOrder": 70,
+      "targetDb": "game",
+      "isPublic": true,
+      "query": [
+        "SELECT  COUNT(*) AS `online`  FROM `characters` WHERE `online`=1;"
+      ]
+    },
+    "character_online": {
+      "title": "Character Online",
+      "sortOrder": 80,
+      "targetDb": "game",
+      "isPublic": false,
+      "query": [
+        "SELECT `online` FROM characters WHERE char_name = ?;"
+      ]
+    },
+    "account_characters": {
+      "title": "Account Characters",
+      "sortOrder": 90,
+      "targetDb": "game",
+      "isPublic": false,
+      "query": [
+        "SELECT characters.obj_id AS player_id, characters.char_name AS player_name, characters.pvpkills AS pvp, characters.pkkills AS pk, characters.sex, characters.`online`, characters.onlinetime AS time_in_game, character_subclasses.class_id, character_subclasses.LEVEL, clan_subpledges.`name` AS `clan_name`, clan_data.clan_level, clan_data.crest AS clan_crest, ally_data.crest AS alliance_crest FROM characters LEFT JOIN clan_data ON characters.clanid = clan_data.clan_id LEFT JOIN ally_data ON clan_data.ally_id = ally_data.ally_id LEFT JOIN character_subclasses ON characters.obj_Id = character_subclasses.char_obj_id LEFT JOIN clan_subpledges ON clan_data.clan_id = clan_subpledges.clan_id AND clan_subpledges.type = 0 WHERE character_subclasses.isBase = 1 AND account_name = ?;"
+      ]
+    },
+    "relocation": {
+      "title": "Character Relocation",
+      "sortOrder": 100,
+      "targetDb": "game",
+      "isPublic": false,
+      "query": [
+        "UPDATE `characters` SET `x` = ?, `y` = ?, `z` = ? WHERE `char_name` = ?"
+      ]
+    },
+    "add_item": {
+      "title": "Add Item",
+      "requireOffline": false,
+      "sortOrder": 110,
+      "targetDb": "game",
+      "isPublic": false,
+      "query": [
+        "INSERT INTO `items_delayed` (`owner_id`, `item_id`, `count`, `enchant_level`, `description`) VALUES (?, ?, ?, ?, 'SphereWeb')"
+      ]
+    },
+    "account_password": {
+      "title": "Account Password",
+      "sortOrder": 120,
+      "targetDb": "login",
+      "isPublic": false,
+      "query": [
+        "UPDATE `accounts` SET `password` = ? WHERE `login` = ? AND `l2email` = ?;"
+      ]
+    },
+    "account_change_email": {
+      "title": "Change Account Email",
+      "sortOrder": 125,
+      "targetDb": "login",
+      "isPublic": false,
+      "query": [
+        "UPDATE `accounts` SET `l2email` = ? WHERE `login` = ? AND COALESCE(`l2email`, '') = ?;"
+      ]
+    },
+    "account_list_by_email": {
+      "title": "Accounts by Email",
+      "sortOrder": 130,
+      "targetDb": "login",
+      "isPublic": false,
+      "query": [
+        "SELECT `login`, `password` FROM `accounts` WHERE `l2email` = ?;"
+      ]
+    },
+    "admin_account_list": {
+      "title": "Admin Account List",
+      "sortOrder": 132,
+      "targetDb": "login",
+      "isPublic": false,
+      "query": [
+        "SELECT l2email AS email, login FROM accounts ORDER BY login;"
+      ]
+    },
+    "admin_character_list": {
+      "title": "Admin Character List",
+      "sortOrder": 134,
+      "targetDb": "game",
+      "isPublic": false,
+      "query": [
+        "SELECT account_name, char_name FROM characters;"
+      ]
+    },
+    "character_items": {
+      "title": "Character Items",
+      "sortOrder": 136,
+      "targetDb": "game",
+      "isPublic": false,
+      "query": [
+        "SELECT i.item_id AS object_id, i.item_type AS item_id, i.amount AS count, i.enchant AS enchant_level, i.location, COALESCE(v.stat1, 0) AS augmentation_stat1, COALESCE(v.stat2, 0) AS augmentation_stat2 FROM items i LEFT JOIN items_variation v ON v.item_id = i.item_id WHERE i.owner_id = ? ORDER BY i.location, i.item_type;"
+      ]
+    },
+    "account_create": {
+      "title": "Create Account",
+      "sortOrder": 140,
+      "targetDb": "login",
+      "isPublic": false,
+      "query": [
+        "INSERT INTO `accounts` (`login`, `password`, `accessLevel`, `l2email`) VALUES (?, ?, 0, ?);"
+      ]
+    },
+    "account_check_free": {
+      "title": "Check Account Availability",
+      "sortOrder": 150,
+      "targetDb": "login",
+      "isPublic": false,
+      "query": [
+        "SELECT `login`, `password`, `l2email` AS `email` FROM `accounts` WHERE `login` = ?;"
+      ]
+    },
+    "items_to_warehouse": {
+      "title": "Items to Warehouse",
+      "sortOrder": 160,
+      "targetDb": "game",
+      "isPublic": false,
+      "query": [
+        "UPDATE `items` SET `location` = 'WAREHOUSE' WHERE `location` = 'INVENTORY' AND `owner_id` = ?"
+      ]
+    },
+    "remove_hwid": {
+      "title": "Remove HWID",
+      "sortOrder": 170,
+      "targetDb": "game",
+      "isPublic": false,
+      "query": [
+        "DELETE FROM `character_variables` WHERE `obj_id`=? AND `name`='hwidlock@';"
+      ]
+    },
+    "plugin_get_farm_top": {
+      "title": "Farm Top",
+      "sortOrder": 180,
+      "targetDb": "game",
+      "isPublic": false,
+      "query": [
+        "SELECT items.item_type AS item_id, SUM(items.amount) AS total_count, (SELECT owner_id FROM items AS sub_items WHERE sub_items.item_type = items.item_type GROUP BY sub_items.owner_id ORDER BY SUM(sub_items.amount) DESC LIMIT 1) AS top_owner_id, (SELECT char_name FROM characters WHERE obj_Id = (SELECT owner_id FROM items AS sub_items WHERE sub_items.item_type = items.item_type GROUP BY sub_items.owner_id ORDER BY SUM(sub_items.amount) DESC LIMIT 1)) AS top_owner_name, (SELECT SUM(amount) FROM items AS owner_items WHERE owner_items.item_type = items.item_type AND owner_items.owner_id = (SELECT owner_id FROM items AS sub_items WHERE sub_items.item_type = items.item_type GROUP BY sub_items.owner_id ORDER BY SUM(sub_items.amount) DESC LIMIT 1)) AS top_owner_item_count FROM items WHERE items.item_type IN (%s) GROUP BY items.item_type;"
+      ]
+    }
+  }
+}

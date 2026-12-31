@@ -1,0 +1,1 @@
+import{S as e}from"./index-B2_y6Gu2.js";var t=(t,n=`ru`)=>new Intl.NumberFormat(e(n)).format(t);export{t};

@@ -1,0 +1,1 @@
+var e={latin:!0,digits:!0,cyrillic:!1,symbols:`_`},t=/^[A-Za-z]$/,n=/^[0-9]$/,r=/^\p{Script=Cyrillic}$/u,i=/^[\p{L}\p{M}\p{N}\p{P}\p{S}]$/u,a=e=>i.test(e),o=(e,i)=>i.latin&&t.test(e)||i.digits&&n.test(e)||i.cyrillic&&r.test(e)||Array.from(i.symbols).includes(e),s=(e,t)=>Array.from(e).find(e=>!o(e,t));export{a as i,s as n,o as r,e as t};
